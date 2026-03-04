@@ -28,5 +28,5 @@
  */
 
 // Export public API
-export type { DataConfig, LoadedData } from './types';
-export { DataLoader, DataValidator } from './data-loader';
+export type { DataConfig, LoadedData, VTKImageData } from './types';
+export { DataLoader, DataValidator, loadVti } from './data-loader';

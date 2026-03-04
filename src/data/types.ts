@@ -2,6 +2,9 @@
  * Type definitions for data module
  */
 
+/** VTK.js ImageData instance (from @kitware/vtk.js/Common/DataModel/ImageData). Typed as unknown to avoid pulling in VTK types; cast at use site. */
+export type VTKImageData = unknown;
+
 export interface DataConfig {
   [key: string]: string; // Map of dataset names to paths/URLs
 }
