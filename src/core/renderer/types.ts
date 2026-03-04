@@ -3,11 +3,12 @@
  */
 
 export interface RendererConfig {
-  canvas: HTMLCanvasElement;
-  width: number;
-  height: number;
-  pixelRatio?: number;
-  antialias?: boolean;
+  /** Container element for the VTK render window (VTK will create and append a canvas). */
+  container: HTMLElement;
+  /** Background color as [r, g, b] in 0–1. Default [0, 0, 0]. */
+  background?: [number, number, number];
+  /** Resize when window resizes. Default true. */
+  listenWindowResize?: boolean;
 }
 
 export interface SceneConfig {
