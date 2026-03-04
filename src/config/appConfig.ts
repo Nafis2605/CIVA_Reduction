@@ -27,7 +27,7 @@ export const DEFAULT_CONFIG: AppConfig = {
     basePath: getEnvString('DATA_PATH', '/data'),
     defaultDatasetId: getEnvString('DEFAULT_DATASET', 'sample'),
     maxSizeMB: getEnvNumber('DATA_MAX_SIZE_MB', 1000),
-    supportedFormats: ['json', 'csv', 'bin'],
+    supportedFormats: ['vti', 'vtr', 'vts', 'json', 'csv', 'bin'],
   },
 
   lod: {
