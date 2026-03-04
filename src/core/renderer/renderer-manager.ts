@@ -10,8 +10,11 @@ import vtkRenderer from '@kitware/vtk.js/Rendering/Core/Renderer';
 import vtkRenderWindowInteractor from '@kitware/vtk.js/Rendering/Core/RenderWindowInteractor';
 import vtkInteractorStyleTrackballCamera from '@kitware/vtk.js/Interaction/Style/InteractorStyleTrackballCamera';
 import vtkOpenGLRenderWindow from '@kitware/vtk.js/Rendering/OpenGL/RenderWindow';
-// Ensure OpenGL Renderer is registered so the view-node factory can create renderer view nodes (avoids renNode undefined in ForwardPass).
+// Ensure OpenGL implementations are registered so the view-node factory can create GPU-side nodes (required for volume to render).
 import '@kitware/vtk.js/Rendering/OpenGL/Renderer';
+import '@kitware/vtk.js/Rendering/OpenGL/Camera';
+import '@kitware/vtk.js/Rendering/OpenGL/Volume';
+import '@kitware/vtk.js/Rendering/OpenGL/VolumeMapper';
 import type { RendererConfig } from './types';
 
 export class RendererManager {

@@ -40,8 +40,10 @@ export const App: React.FC = () => {
       setVolumeStatus('loading');
       loadVti(defaultUrl)
         .then((vtkData) => {
-          sceneManager.setVolumeData(vtkData, 'bone');
+          // Use grayscale for 0–255 scalar data; bone preset is for Hounsfield (-3024–3071) and would be invisible
+          sceneManager.setVolumeData(vtkData, 'grayscale');
           sceneManager.resetCamera();
+          rendererManager.render(); // force one frame so the volume appears immediately
           setVolumeStatus('loaded');
         })
         .catch(() => {
@@ -62,16 +64,24 @@ export const App: React.FC = () => {
     volumeStatus === 'loading'
       ? 'Loading volume…'
       : volumeStatus === 'loaded'
-        ? 'Volume loaded — drag to rotate'
+        ? 'Volume loaded — drag to move'
         : volumeStatus === 'error'
           ? `No volume at ${getDefaultVtiUrl()}. Add a .vti file there or set VITE_DATA_PATH / VITE_DEFAULT_DATASET.`
           : 'CIVA Reduction';
 
   return (
-    <div style={{ width: '100vw', height: '100vh', margin: 0, padding: 0, position: 'relative' }}>
+    <div style={{ width: '100vw', height: '100vh', margin: 0, padding: 0, position: 'relative', overflow: 'hidden' }}>
       <div
         ref={containerRef}
-        style={{ width: '100%', height: '100%' }}
+        style={{
+          position: 'absolute',
+          left: 0,
+          top: 0,
+          width: '100vw',
+          height: '100vh',
+          minWidth: 1,
+          minHeight: 1,
+        }}
         data-testid="vtk-container"
       />
       <div
@@ -79,6 +89,7 @@ export const App: React.FC = () => {
           position: 'absolute',
           top: 8,
           left: 8,
+          zIndex: 1,
           color: '#fff',
           fontFamily: 'system-ui',
           fontSize: 14,

@@ -28,7 +28,8 @@ export class SceneManager {
   }
 
   /**
-   * Build a simple grayscale OTF (opacity) and CTF (color) for generic scalar data.
+   * Build a grayscale OTF/CTF for 0–255 scalar data (e.g. CT intensity).
+   * Opacity is raised so the volume is clearly visible in the view.
    */
   private static buildGrayscaleTransferFunctions(): {
     otf: ReturnType<typeof vtkPiecewiseFunction.newInstance>;
@@ -36,15 +37,14 @@ export class SceneManager {
   } {
     const otf = vtkPiecewiseFunction.newInstance();
     otf.addPoint(0, 0);
-    otf.addPoint(255, 0.2);
-    otf.addPoint(512, 0.4);
-    otf.addPoint(1024, 0.6);
+    otf.addPoint(32, 0.25);
+    otf.addPoint(128, 0.5);
+    otf.addPoint(255, 0.85);
 
     const ctf = vtkColorTransferFunction.newInstance();
-    ctf.addRGBPoint(0, 0, 0, 0);
-    ctf.addRGBPoint(255, 0.25, 0.25, 0.25);
-    ctf.addRGBPoint(512, 0.5, 0.5, 0.5);
-    ctf.addRGBPoint(1024, 1, 1, 1);
+    ctf.addRGBPoint(0, 0.1, 0.1, 0.1);
+    ctf.addRGBPoint(128, 0.5, 0.5, 0.5);
+    ctf.addRGBPoint(255, 1, 1, 1);
 
     return { otf, ctf };
   }

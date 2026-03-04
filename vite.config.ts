@@ -1,9 +1,41 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import fs from 'fs';
+
+/** Serves project's data/datasets folder at /data/datasets in dev so the app can load VTI files. */
+function serveDataDatasets() {
+  const dataDir = path.resolve(__dirname, 'data', 'datasets');
+  return {
+    name: 'serve-data-datasets',
+    configureServer(server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void } }) {
+      server.middlewares.use((req, res, next) => {
+        const urlPath = req.url?.split('?')[0] ?? '';
+        if (!urlPath.startsWith('/data/datasets/')) {
+          next();
+          return;
+        }
+        const relative = urlPath.replace(/^\//, '').replace(/^data\/datasets\/?/, '') || '';
+        const filePath = path.join(dataDir, relative);
+        if (!filePath.startsWith(dataDir) || path.relative(dataDir, filePath).startsWith('..')) {
+          next();
+          return;
+        }
+        fs.stat(filePath, (err, stat) => {
+          if (err != null || !stat.isFile()) {
+            next();
+            return;
+          }
+          res.setHeader('Content-Type', 'application/octet-stream');
+          fs.createReadStream(filePath).pipe(res);
+        });
+      });
+    },
+  };
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [serveDataDatasets(), react()],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
