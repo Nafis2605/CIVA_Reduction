@@ -28,5 +28,19 @@
  */
 
 // Export public API
-export type { DataConfig, LoadedData } from './types';
-export { DataLoader, DataValidator } from './data-loader';
+export type {
+  DataConfig,
+  LoadedData,
+  LoadedVolume,
+  Dimensions,
+  Extent,
+  Vec3,
+  VTKImageData,
+} from './types';
+export {
+  DataLoader,
+  DataValidator,
+  loadVti,
+  loadVtiAsVolume,
+  volumeFromVtkImageData,
+} from './data-loader';

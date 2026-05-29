@@ -27,6 +27,7 @@
  */
 
 // Export public API
-export type { RendererConfig, SceneConfig } from './types';
+export type { RendererConfig, SceneConfig, CameraConfig } from './types';
+export type { VolumePreset } from './scene-manager';
 export { RendererManager } from './renderer-manager';
 export { SceneManager } from './scene-manager';
